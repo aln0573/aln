@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alan Thomas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Mahima 🌸</h1>
+            <div class="message">
+                <p>Hey Mahima! 🌸<br>
+                You're absolutely awesome!</p>
+                <button class="heart-btn" onclick="revealMessage()">Mahima Click Here</button>
+                <div id="secretMessage" class="hidden-message">
+                    <p>Mahima kk butterfly entha enn ariyam..! oru butterfly de first stage anu cocoon pinne ath caterpillar 
+                        ayi maarrum pinne anu butterfly ayi marunath orro year koodumbo aa butterfly na kaanan nalla banggi koodi varrum 
+                        athe pole nalla bangii ulla oru allu ann mahima</p> <br>
+                        Stay beautiful
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hearts" id="heartsContainer"></div>
+
+    <script>
+        function revealMessage() {
+            document.getElementById('secretMessage').style.display = 'block';
+            startHeartLoop();
+        }
+    
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animation = `float 3s linear infinite`;
+            container.appendChild(heart);
+    
+            setTimeout(() => heart.remove(), 3000);
+        }
+    
+        function startHeartLoop() {
+            const heartInterval = setInterval(createHearts, 300);
+        }
+    
+        setTimeout(() => {
+            document.querySelector('.hero').style.opacity = 1;
+        }, 500);
+    </script>
+</body>
+</html>
